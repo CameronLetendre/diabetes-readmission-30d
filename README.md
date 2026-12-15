@@ -4,7 +4,8 @@ This project uses hospital records to predict whether a patient with diabetes
 will return to the hospital in less than 30 days. It explores the data, prepares
 it for analysis, and compares three models: logistic regression, random forest,
 and XGBoost. Records from the same patient are kept together when splitting the
-data for training and testing.
+data for training and testing. The tree models are also retrained with features
+from each patient's earlier stays.
 
 The data comes from the UCI
 [Diabetes 130-US Hospitals for Years 1999–2008](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
@@ -55,28 +56,21 @@ python -m notebook
 
 Open each notebook in this order and run all its cells from top to bottom:
 
-1. `01_eda.ipynb` — explore the data and make charts.
-2. `02_preprocessing.ipynb` — clean and prepare the data.
+1. `01_eda.ipynb` — explore the data and make charts. It also checks that
+   sorting by `encounter_id` puts each patient's stays in time order.
+2. `02_preprocessing.ipynb` — clean and prepare the data, then build and check
+   the features from each patient's earlier stays.
 3. `03_baseline_logreg.ipynb` — train and evaluate logistic regression.
-4. `04_tree_models.ipynb` — train and evaluate random forest and XGBoost.
-5. `05_comparison.ipynb` — compare the models and review the results.
+4. `04_tree_models.ipynb` — train and evaluate random forest and XGBoost, then
+   retrain both with the patient-history features added.
+5. `05_comparison.ipynb` — compare the models and review the results, including
+   the models with and without the patient-history features.
 6. `06_imbalance_threshold.ipynb` — test resampling (including SMOTE) against
    class weights and choose a decision threshold.
-7. `07_stay_order.ipynb` — check that sorting by `encounter_id` puts each
-   patient's stays in time order.
-8. `08_patient_history.ipynb` — check the features built from each patient's
-   earlier stays.
 
 Run notebooks 03 and 04 before 05 and 06 because they load the models that 03
-and 04 save. Notebook 04 may take a while because it tries several model
-settings.
-
-Notebook 08 reads saved files. Make them first from the main project folder:
-
-```bash
-python -m scripts.preprocess
-python -m scripts.patient_history
-```
+and 04 save. Notebook 04 may take 10 minutes or more because it tunes each tree
+model twice, with and without the patient-history features.
 
 Keep the `scripts/` folder with the notebooks: they use its shared code. Saved
 models go in `models/`, charts and result tables go in `reports/figures/`, and

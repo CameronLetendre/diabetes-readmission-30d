@@ -1,7 +1,8 @@
 """Order each patient's stays by encounter_id.
 
 The dataset has no dates, so we assume a lower encounter_id means an
-earlier stay. notebooks/07_stay_order.ipynb checks that assumption.
+earlier stay. The Stay Order section of notebooks/01_eda.ipynb checks that
+assumption.
 
 Run from the project root: python -m scripts.patient_ordering
 """
