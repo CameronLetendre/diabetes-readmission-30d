@@ -62,6 +62,8 @@ Open each notebook in this order and run all its cells from top to bottom:
 5. `05_comparison.ipynb` — compare the models and review the results.
 6. `06_imbalance_threshold.ipynb` — test resampling (including SMOTE) against
    class weights and choose a decision threshold.
+7. `07_dim_reduction.ipynb` — compress the features with PCA, map the stays in
+   2D with UMAP, and save the reduced data for clustering.
 
 Run notebooks 03 and 04 before 05 and 06 because they load the models that 03
 and 04 save. Notebook 04 may take a while because it tries several model
