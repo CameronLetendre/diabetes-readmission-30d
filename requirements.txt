@@ -10,6 +10,7 @@ pandas==3.0.6
 python-dateutil==2.9.0.post0
 scikit-learn==1.9.1
 scipy==1.18.1
+shap==0.54.1
 six==1.17.0
 tensorflow==2.22.0
 threadpoolctl==3.8.0
