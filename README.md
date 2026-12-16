@@ -2,10 +2,11 @@
 
 This project uses hospital records to predict whether a patient with diabetes
 will return to the hospital in less than 30 days. It explores the data, prepares
-it for analysis, and compares three models: logistic regression, random forest,
-and XGBoost. Records from the same patient are kept together when splitting the
-data for training and testing. The tree models are also retrained with features
-from each patient's earlier stays.
+it for analysis, and compares four models: logistic regression, random forest,
+XGBoost, and a dense neural network. Records from the same patient are kept
+together when splitting the data for training and testing. The models are also
+retrained with features from each patient's earlier stays, and SHAP values
+explain what drives the tree models' predictions.
 
 The data comes from the UCI
 [Diabetes 130-US Hospitals for Years 1999–2008](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
@@ -69,9 +70,13 @@ Open each notebook in this order and run all its cells from top to bottom:
    class weights and choose a decision threshold.
 7. `07_dim_reduction.ipynb` — compress the features with PCA, map the stays in
    2D with UMAP, and save the reduced data for clustering.
+8. `08_neural_network.ipynb` — train and evaluate a dense neural network, with
+   and without the patient-history features, and save its test predictions.
+9. `09_shap.ipynb` — explain the random forest and XGBoost predictions with
+   SHAP values and compare them with permutation importance.
 
-Run notebooks 03 and 04 before 05 and 06 because they load the models that 03
-and 04 save. Notebook 04 may take 10 minutes or more because it tunes each tree
+Run notebooks 03 and 04 before 05, 06 and 09 because they load the models that
+03 and 04 save. Run 08 before 05 too: 05 reads the network's saved predictions. Notebook 04 may take 10 minutes or more because it tunes each tree
 model twice, with and without the patient-history features.
 
 Keep the `scripts/` folder with the notebooks: they use its shared code. Saved
